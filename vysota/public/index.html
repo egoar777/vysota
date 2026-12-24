@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru" data-type="place" data-mode="dark" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111411" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
+    <meta name="site-kind" content="other" />
+    <title>Высота — коворкинг над Минском · Royal Plaza</title>
+    <meta
+      name="description"
+      content="Выберите рабочее место или переговорную на 24-м этаже Royal Plaza в Минске. Смотрите 3D-план и бронируйте онлайн."
+    />
+    <meta property="og:title" content="Высота — коворкинг над Минском" />
+    <meta
+      property="og:description"
+      content="Осмотрите 24-й этаж Royal Plaza и выберите рабочее место или переговорную."
+    />
+    <meta property="og:image" content="/images/view-night.webp" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/lib/cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/lib/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link id="hero-preload" as="image" />
+    <script>
+      // Resolve the palette and request just one hero image before the first paint.
+      {
+        const root = document.documentElement
+        try {
+          const mode = localStorage.getItem('vysota:theme')
+          if (mode === 'light' || mode === 'auto') root.dataset.mode = mode
+        } catch {}
+        const hour = new Date().getHours()
+        const light = root.dataset.mode === 'light' || (root.dataset.mode === 'auto' && hour >= 7 && hour < 19)
+        if (light) {
+          root.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f8f8f5'
+        }
+        const preload = document.querySelector('#hero-preload')
+        preload.href = light ? '/images/view.webp' : '/images/view-night.webp'
+        preload.rel = 'preload'
+      }
+
+      // Start on the same frame as the intro, even before the modules load.
+      // Release the text if scripts are delayed or unavailable.
+      if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro')
+        setTimeout(() => document.documentElement.classList.remove('intro'), 900)
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/tour.css" />
+    <noscript>
+      <style>
+        .theme { display: none }
+        .photos img { content: url('/images/view-night.webp') }
+        .preview img { content: url('/images/hall-night.webp') }
+        .plan-cover { content: url('/models/plan-night.webp') }
+        .city img { content: url('/views/river-night.webp') }
+      </style>
+    </noscript>
+    <script type="importmap">
+      { "imports": { "three": "/lib/three.js" } }
+    </script>
+    <script defer src="/lib/gsap.js"></script>
+    <script defer src="/lib/scroll.js"></script>
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#spaces">К выбору пространства</a>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7.5" r="4.25" />
+        <path d="M4.5 21a7.5 6.5 0 0 1 15 0" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" />
+      </symbol>
+      <symbol id="magnify" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6M7 10h6M10 7v6" />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="eye-off" viewBox="0 0 24 24">
+        <path d="M3 3l18 18M9 5.4A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 4M6 7C3.5 9 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5-1.3M10 10a3 3 0 0 0 4 4" />
+      </symbol>
+      <symbol id="marker" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+    </svg>
+
+    <header id="header">
+      <a class="brand" href="#top"><img src="/mark.svg" alt="" width="42" height="38" />Высота</a>
+      <nav id="nav" aria-label="Основная навигация">
+        <a href="#spaces">Пространства</a>
+        <a href="#tower">3D-тур</a>
+        <a href="#plan">План этажа</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#location">Как добраться</a>
+      </nav>
+      <div class="top-actions">
+        <details class="theme">
+          <summary class="circle glass" aria-label="Тема оформления" title="Тема оформления">
+            <svg aria-hidden="true"><use href="#moon" /></svg>
+          </summary>
+          <div class="theme-options" role="group" aria-label="Тема оформления">
+            <button data-mode="dark"><svg><use href="#moon" /></svg>Тёмная<svg><use href="#check" /></svg></button>
+            <button data-mode="light"><svg><use href="#sun" /></svg>Светлая<svg><use href="#check" /></svg></button>
+            <button data-mode="auto"><svg><use href="#clock" /></svg>По времени<svg><use href="#check" /></svg></button>
+          </div>
+        </details>
+        <button class="pill glass mine" aria-label="Мои брони" aria-haspopup="dialog" data-account>
+          <svg><use href="#user" /></svg><span>Мои брони</span>
+        </button>
+        <button id="menu" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero screen" data-enter aria-labelledby="headline">
+        <div class="photos">
+          <img
+            alt="Кабинет на одного с видом на Минск"
+            fetchpriority="high"
+            data-space="view"
+          />
+          <script>
+            document.querySelector('.photos img').src = document.querySelector('#hero-preload').getAttribute('href')
+          </script>
+        </div>
+        <div class="hero-copy">
+          <a class="location-tag" href="#location"
+            ><svg><use href="#marker" /></svg>Royal Plaza <span></span> 24-й этаж</a
+          >
+          <h1 id="headline">
+            <span><span>Коворкинг</span></span> <span><span>над Минском</span></span>
+          </h1>
+          <div class="hero-actions">
+            <button class="pill primary" id="start">
+              Выбрать место <svg><use href="#arrow" /></svg>
+            </button>
+            <button class="pill glass tour-link" data-walk="shown" aria-haspopup="dialog">
+              <svg><use href="#cube" /></svg>3D-тур
+            </button>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div class="hero-place" aria-live="polite" aria-atomic="true">
+            <span id="space-name">Панорама</span>
+            <span id="space-info">1 место</span>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="Интерьеры коворкинга">
+            <button class="circle glass" id="prev" aria-label="Предыдущий интерьер">
+              <svg class="left"><use href="#arrow" /></svg>
+            </button>
+            <div class="thumbnails"></div>
+            <button class="circle glass" id="next" aria-label="Следующий интерьер">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="spaces" class="spaces screen pale" aria-labelledby="space-heading">
+        <div class="space-copy">
+          <h2 id="space-heading">Пространства</h2>
+          <div id="options"></div>
+        </div>
+        <button class="preview" id="zoom" aria-haspopup="dialog" aria-label="Увеличить фото · Открытый зал">
+          <img data-space="hall" alt="Открытый зал" loading="lazy" />
+          <span class="circle glass">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg>
+          </span>
+        </button>
+      </section>
+
+      <section id="tower" class="screen tower" aria-labelledby="tower-title">
+        <div class="tower-copy">
+          <div class="eyebrow">
+            <svg><use href="#cube" /></svg> 3D-тур по коворкингу
+          </div>
+          <h2 id="tower-title">Royal Plaza</h2>
+          <p>Начните у стойки на 24-м этаже. Пройдите по залу и загляните в кабинеты.</p>
+          <div class="tower-cta">
+            <button class="pill primary" data-walk="lobby" aria-haspopup="dialog">
+              Начать 3D-тур <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tower-view">
+          <div id="facade" role="group" aria-label="Трёхмерная модель Royal Plaza"></div>
+          <div class="storey">
+            <a id="floor-button" href="#plan" aria-label="Открыть план 24-го этажа">
+              <span>План 24-го этажа</span><span class="short">24-й этаж</span><svg class="down"><use href="#arrow" /></svg>
+            </a>
+          </div>
+          <div class="loading" id="tower-state" role="status">Загружаем башню…</div>
+        </div>
+      </section>
+      <section id="plan" class="screen plan pale" aria-labelledby="plan-heading">
+        <div class="plan-copy">
+          <div class="eyebrow">
+            <svg><use href="#cube" /></svg>24-й этаж
+          </div>
+          <h2 id="plan-heading">План этажа</h2>
+          <p>Выберите зону. Нажмите на номер кресла, чтобы осмотреться.</p>
+          <div class="plan-options" role="group" aria-label="Зоны на плане"></div>
+          <div class="plan-actions">
+            <button id="from-plan" class="pill ink">
+              <span>Выбрать место</span> <svg><use href="#arrow" /></svg>
+            </button>
+            <button class="pill outline" data-walk="selected" aria-haspopup="dialog">
+              <svg><use href="#cube" /></svg>3D-тур
+            </button>
+          </div>
+        </div>
+        <div id="model" role="group" aria-label="Интерактивная схема расположения зон">
+          <img class="plan-cover" alt="" loading="lazy" fetchpriority="low" />
+          <div class="model-canvas"></div>
+          <div id="labels"></div>
+          <div class="loading" id="plan-state" role="status">Загружаем этаж…</div>
+          <div class="model-controls">
+            <button class="reset-plan" data-zoom="0" hidden>
+              <svg><use href="#reset" /></svg> Весь этаж
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" class="screen booking pale" aria-labelledby="book-heading" tabindex="-1">
+        <div class="booking-copy">
+          <h2 id="book-heading">Бронирование</h2>
+          <div class="fields">
+            <label class="wide"
+              >Пространство
+              <select id="zone" aria-label="Пространство"></select>
+              <svg><use href="#chevron" /></svg>
+            </label>
+            <label class="wide">Дата визита<input type="date" id="date" required /></label>
+            <label>Начало<input type="time" id="start-time" required /></label>
+            <label>Окончание<input type="time" id="end-time" required /></label>
+          </div>
+          <p class="note" id="time-note" role="status"></p>
+        </div>
+        <div class="chart">
+          <div class="chart-title">
+            <div>
+              <h3 id="seating-title" aria-live="polite">Выберите место</h3>
+              <span id="free"></span>
+            </div>
+            <span id="room-state" role="status" hidden></span>
+            <div class="seat-modes" role="group" aria-label="Отображение мест">
+              <button id="show-map" aria-pressed="true">
+                <svg><use href="#cube" /></svg>3D<span>-план</span>
+              </button>
+              <button id="show-list" aria-pressed="false">
+                <svg><use href="#list" /></svg>Список
+              </button>
+            </div>
+          </div>
+          <div class="seat-stage">
+            <div class="seat-scroll">
+              <div class="seat-area mapped">
+                <canvas
+                  id="seat-plan"
+                  tabindex="0"
+                  aria-label="Повернуть 3D-план стрелками влево и вправо"
+                ></canvas>
+                <div id="seats" role="group" aria-label="Места для бронирования" aria-describedby="seat-keys"></div>
+              </div>
+            </div>
+            <div id="availability" role="status"></div>
+          </div>
+          <div class="chart-footer">
+            <span id="seat-keys">Стрелки для движения, Enter для выбора</span>
+            <div class="legend"><span>Свободно</span><span>Выбрано</span><span>Занято</span></div>
+            <button id="seat-zoom" aria-controls="seat-plan" aria-pressed="false" hidden>
+              <svg><use href="#magnify" /></svg><span>Увеличить</span>
+            </button>
+            <button id="inspect-seat" aria-haspopup="dialog" hidden>
+              <svg><use href="#eye" /></svg><span></span>
+            </button>
+          </div>
+        </div>
+        <button class="pill ink" id="continue" aria-haspopup="dialog" disabled>
+          <span>Продолжить</span> <svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+
+      <section id="location" class="location screen" aria-labelledby="address-heading">
+        <div class="city">
+          <img loading="lazy" alt="Вид на Свислочь с 24-го этажа" />
+        </div>
+        <div class="location-copy">
+          <div class="location-tag">
+            <svg><use href="#marker" /></svg>Минск <span></span> м. Немига
+          </div>
+          <h2 id="address-heading">Royal Plaza</h2>
+          <p>Проспект Победителей, 7А<br />24-й этаж</p>
+          <a
+            class="pill primary"
+            href="https://yandex.by/maps/org/royal_plaza/1200538146/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Открыть на карте <svg><use href="#diagonal" /></svg
+          ></a>
+        </div>
+        <footer>
+          <a class="brand" href="#top"><img src="/mark.svg" alt="" width="42" height="38" />Высота</a>
+          <a href="#top"
+            >Наверх <svg class="up"><use href="#arrow" /></svg
+          ></a>
+        </footer>
+      </section>
+    </main>
+
+    <dialog aria-labelledby="dialog-title">
+      <button class="circle close" aria-label="Закрыть">
+        <svg><use href="#plus" /></svg>
+      </button>
+      <div class="dialog-body"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+
+    <dialog id="walk" aria-label="Прогулка по коворкингу">
+      <div id="walk-view"></div>
+      <img id="walk-cover" alt="" />
+      <div class="walk-bar">
+        <button id="leave-tour" class="glass pill" aria-label="Вернуться к плану этажа">
+          <svg class="left"><use href="#arrow" /></svg> План этажа
+        </button>
+        <div class="walk-places">
+          <select aria-label="Перейти в зону" id="destination">
+            <option value="lobby">Ресепшен</option>
+            <option value="1">Открытый зал</option>
+            <option value="2">Тихий кабинет</option>
+            <option value="3">Переговорная</option>
+            <option value="4">Панорама</option>
+            <option value="garden">Зимний сад</option>
+            <option value="calls">Для звонков</option>
+            <option value="lockers">Гардероб</option>
+            <option value="kitchen">Кухня</option>
+            <option value="club">Зона отдыха</option>
+          </select>
+          <svg><use href="#chevron" /></svg>
+        </div>
+        <button class="circle glass" id="end-tour" aria-label="Закрыть прогулку">
+          <svg><use href="#plus" /></svg>
+        </button>
+      </div>
+      <div id="walk-state" class="loading" role="status"></div>
+      <div class="walk-bottom">
+        <div id="walk-stick" aria-hidden="true">
+          <span class="stick-thumb"></span>
+          <svg class="up"><use href="#arrow" /></svg>
+          <svg class="left"><use href="#arrow" /></svg>
+          <svg class="down"><use href="#arrow" /></svg>
+          <svg><use href="#arrow" /></svg>
+        </div>
+        <div id="walk-help" class="walk-help">
+          <span class="walk-keys"><kbd>WASD</kbd> <kbd>↑↓</kbd> Ходьба <kbd>← →</kbd> Поворот</span>
+          <span class="walk-touch">Джойстик для ходьбы</span>
+          <span>Потяните сцену для обзора</span>
+        </div>
+        <button id="stand" class="pill glass" hidden>Встать</button>
+        <button id="tour-book" class="pill primary">
+          <span>Выбрать место</span> <svg><use href="#arrow" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

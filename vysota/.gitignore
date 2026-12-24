@@ -1,0 +1,12 @@
+node_modules/
+.env
+.DS_Store
+
+__pycache__/
+
+.vercel/
+.env.*
+public/lib/
+.vercel
+.env*
+Архив 3D-моделей/
