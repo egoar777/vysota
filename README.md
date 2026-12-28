@@ -7,10 +7,7 @@
 </p>
 
 <a href="https://vysota-eta.vercel.app/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="vysota/preview/ui/dark-top.jpg">
-    <img src="vysota/preview/ui/1440-top.jpg" width="100%" alt="Главная страница «Высоты» — Коворкинг над Минском">
-  </picture>
+  <img src="vysota/preview/ui/1440-top.jpg" width="100%" alt="Главная страница «Высоты» — Коворкинг над Минском">
 </a>
 
 ## От 3D-тура до бронирования
